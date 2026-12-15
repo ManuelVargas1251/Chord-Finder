@@ -1,5 +1,5 @@
 // global variables and constants used throughout the application.
-console.info('🐱🐱')
+console.info('🐱🐱🐱')
 
 // map from computer keyboard to piano keyboard selector id
 globalThis._computerKeyboardMap = new Map([
