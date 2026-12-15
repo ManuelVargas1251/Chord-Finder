@@ -155,15 +155,16 @@ const getNoteChord = require('./getNoteChord.js')
 const updateChord = require('./updateChord.js')
 
 function processDOMChord(newNoteId, userChordIds, notes) {
+    const noteId = Number(newNoteId)
 
-    if ((newNoteId >= 0 && newNoteId < _notes.length) && userChordIds) {
+    if ((noteId >= 0 && noteId < _notes.length) && userChordIds) {
         // define bool for testing duplicate note entries
         // when key is clicked, save note in newNote
         let isDuplicate = false
 
         // if newNote is in the array, remove note
         userChordIds.forEach((element, index) => {
-            if (newNoteId === element) {
+            if (noteId === element) {
                 isDuplicate = true
                 userChordIds.splice(index, 1)
             }
@@ -172,10 +173,10 @@ function processDOMChord(newNoteId, userChordIds, notes) {
         // push to array if no duplicate found
         if (isDuplicate === false) {
             // play the audio
-            sound.playNote(newNoteId, notes)
+            sound.playNote(noteId, notes)
 
             //push the note into the array
-            userChordIds.push(newNoteId)
+            userChordIds.push(noteId)
 
             // sort and update array
             // explicit sort bc default implementation does not sort double digits correctly
