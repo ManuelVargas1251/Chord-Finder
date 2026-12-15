@@ -32,7 +32,7 @@ function processDOMChord(newNoteId, userChordIds, notes) {
         }
 
         //convert note ids to note names
-        userChord = getNoteChord(userChordIds)
+        const userChord = getNoteChord(userChordIds)
         // console.log('userChord: ' + userChord)
 
         // run the chord update
