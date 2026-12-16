@@ -35,6 +35,9 @@ describe('updateChord Suite', () => {
     expect(updateChord(['C', 'F', 'A']))
       .toEqual('F 2nd Inversion')
 
+    expect(updateChord(['C', 'E', 'F', 'A']))
+      .toEqual('F 2nd Inversion')
+
     expect(updateChord(['C', 'G', 'B']))
       .toEqual('C Omit 3')
   })
