@@ -30,6 +30,10 @@ function getChord(userChord, userIntervals) {
 			rootNote = userChord[0]	// Root note for first inversion (interval 8)
 		} else if (userIntervals[1] === 6) {
 			rootNote = userChord[2]	// Root note for second inversion (interval 6)
+		} else if (userIntervals.toString() === [5, 2, 5].toString()) {
+			rootNote = userChord[2]	// Root note for seventh-chord second inversion
+		} else if (userIntervals.toString() === [4, 3, 5].toString()) {
+			rootNote = userChord[2]	// Root note for dominant seventh-chord second inversion
 		} else if (userIntervals[0] > 5) {
 			rootNote = userChord[1]	// Root note for third inversion (interval > 5)
 		}

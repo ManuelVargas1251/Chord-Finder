@@ -99,6 +99,7 @@ globalThis.__intervals = new Map([
 		{ name: "Fully Diminished 7", interval: [4, 4, 4] },
 		{ name: "Half-Diminished 7", interval: [4, 4, 4] },
 		{ name: "Minor Major 7", interval: [4, 5, 5] },
+		{ name: "Dominant 7 2nd Inversion", interval: [4, 3, 5] },
 		{ name: "1st Inversion", interval: [4, 5, 2] },
 		{ name: "2nd Inversion", interval: [5, 2, 5] },
 		{ name: "3rd Inversion", interval: [2, 5, 4] }
