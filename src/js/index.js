@@ -23,7 +23,13 @@ $(".key").click(function () {
 
 // keyboard keypress event
 $("html").keypress(function (element) {
-	let noteCode = _computerKeyboardMap.get(element.which)
+	const keyCode = element.which
+	const normalizedKeyCode = keyCode >= 65 && keyCode <= 90
+		? keyCode + 32
+		: keyCode
+	let noteCode = _computerKeyboardMap.get(normalizedKeyCode)
+	if (noteCode === undefined) return
+
 	$("#" + noteCode).toggleClass("pressed")
 	processDOMChord(noteCode, userChordIds, notes)
 })

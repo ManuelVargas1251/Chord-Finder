@@ -47,6 +47,19 @@ describe('processDOMChord Suite', () => {
     expect(updateChord).toHaveBeenCalledWith(['E'])
   })
 
+  test('normalizes a note ID from mouse input before checking for duplicates', () => {
+    const userChordIds = [4]
+    getNoteChord.mockReturnValue([])
+    updateChord.mockReturnValue('')
+
+    processDOMChord('4', userChordIds)
+
+    expect(userChordIds).toEqual([])
+    expect(sound.playNote).not.toHaveBeenCalled()
+    expect(getNoteChord).toHaveBeenCalledWith([])
+    expect(updateChord).toHaveBeenCalledWith([])
+  })
+
   test('accepts the highest valid note ID', () => {
     const userChordIds = []
     const mockAudioNotes = [undefined, undefined, undefined, undefined, undefined,
