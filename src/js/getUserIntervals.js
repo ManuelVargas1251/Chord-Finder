@@ -8,12 +8,19 @@ function getUserIntervals(userChord) {
 		intervals = [],
 		num_of_intervals = userChord.length - 1
 
-	// store intervals
+	// Calculate intervals between consecutive notes in the user chord
 	while (num_of_intervals > 0) {
+		const firstNoteId = Number(getNoteId(userChord[index]))
+		let secondNoteId = Number(getNoteId(userChord[index + 1]))
+
+		if (secondNoteId < firstNoteId) {
+			secondNoteId += _notes.length
+		}
+
 		intervals.push(
 			getInterval(
-				getNoteId(userChord[index]),
-				getNoteId(userChord[index + 1])
+				firstNoteId,
+				secondNoteId
 			)
 		)
 		num_of_intervals--

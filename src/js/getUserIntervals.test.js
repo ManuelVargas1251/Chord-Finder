@@ -18,6 +18,10 @@ describe('getUserIntervals Suite', () => {
     })
 
     test('returns intervals for a four-note chord with sharps', () => {
-        expect(getUserIntervals(['F#', 'A', 'C#', 'E'])).toEqual([4, 9, 4])
+        expect(getUserIntervals(['F#', 'A', 'C#', 'E'])).toEqual([4, 5, 4])
+    })
+
+    test('wraps intervals forward across the octave boundary', () => {
+        expect(getUserIntervals(['D#', 'F', 'A', 'C'])).toEqual([3, 5, 4])
     })
 })

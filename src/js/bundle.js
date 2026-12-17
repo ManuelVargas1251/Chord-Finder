@@ -105,10 +105,17 @@ function getUserIntervals(userChord) {
 
 	// store intervals
 	while (num_of_intervals > 0) {
+		const firstNoteId = Number(getNoteId(userChord[index]))
+		let secondNoteId = Number(getNoteId(userChord[index + 1]))
+
+		if (secondNoteId < firstNoteId) {
+			secondNoteId += _notes.length
+		}
+
 		intervals.push(
 			getInterval(
-				getNoteId(userChord[index]),
-				getNoteId(userChord[index + 1])
+				firstNoteId,
+				secondNoteId
 			)
 		)
 		num_of_intervals--
