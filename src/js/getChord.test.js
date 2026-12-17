@@ -44,4 +44,13 @@ describe('getChord Suite', () => {
         expect(getChord(['C', 'E', 'G', 'B'], [5, 4, 5]))
             .toEqual('C Major 7')
     })
+    // Dominant seventh chord tests
+    test.each([
+        [['F', 'A', 'C', 'D#'], [5, 4, 4], 'F Dominant 7'],
+        [['A', 'C', 'D#', 'F'], [4, 4, 3], 'F Dominant 7 1st Inversion'],
+        [['C', 'D#', 'F', 'A'], [4, 3, 5], 'F Dominant 7 2nd Inversion'],
+        [['D#', 'F', 'A', 'C'], [3, 5, 4], 'F Dominant 7 3rd Inversion']
+    ])('identifies the dominant seventh voicing %j', (chord, intervals, expected) => {
+        expect(getChord(chord, intervals)).toEqual(expected)
+    })
 })
