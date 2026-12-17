@@ -33,8 +33,12 @@ function getChord(userChord, userIntervals) {
 			rootNote = userChord[2]	// Root note for second inversion (interval 6)
 		} else if (userIntervals.toString() === [5, 2, 5].toString()) {
 			rootNote = userChord[2]	// Root note for seventh-chord second inversion
+		} else if (userIntervals.toString() === [4, 4, 3].toString()) {
+			rootNote = userChord[3]	// Root note for dominant seventh-chord first inversion
 		} else if (userIntervals.toString() === [4, 3, 5].toString()) {
 			rootNote = userChord[2]	// Root note for dominant seventh-chord second inversion
+		} else if (userIntervals.toString() === [3, 5, 4].toString()) {
+			rootNote = userChord[1]	// Root note for dominant seventh-chord third inversion
 		} else if (userIntervals[0] > 5) {
 			rootNote = userChord[1]	// Root note for third inversion (interval > 5)
 		}
@@ -99,12 +103,19 @@ function getUserIntervals(userChord) {
 		intervals = [],
 		num_of_intervals = userChord.length - 1
 
-	// store intervals
+	// Calculate intervals between consecutive notes in the user chord
 	while (num_of_intervals > 0) {
+		const firstNoteId = Number(getNoteId(userChord[index]))
+		let secondNoteId = Number(getNoteId(userChord[index + 1]))
+
+		if (secondNoteId < firstNoteId) {
+			secondNoteId += _notes.length
+		}
+
 		intervals.push(
 			getInterval(
-				getNoteId(userChord[index]),
-				getNoteId(userChord[index + 1])
+				firstNoteId,
+				secondNoteId
 			)
 		)
 		num_of_intervals--

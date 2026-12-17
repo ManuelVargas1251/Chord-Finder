@@ -45,6 +45,16 @@ describe('updateChord Suite', () => {
       .toEqual('C Omit 3')
   })
 
+  // Dominant seventh chord tests
+  test.each([
+    [['F', 'A', 'C', 'D#'], 'F Dominant 7'],
+    [['A', 'C', 'D#', 'F'], 'F Dominant 7 1st Inversion'],
+    [['C', 'D#', 'F', 'A'], 'F Dominant 7 2nd Inversion'],
+    [['D#', 'F', 'A', 'C'], 'F Dominant 7 3rd Inversion']
+  ])('identifies the dominant seventh pipeline input %j', (chord, expected) => {
+    expect(updateChord(chord)).toEqual(expected)
+  })
+
   test('returns an empty string for unsupported chords', () => {
     expect(updateChord(['C', 'A', 'D']))
       .toEqual('')
