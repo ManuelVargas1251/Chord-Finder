@@ -5,14 +5,13 @@ describe('getNoteId Suite', () => {
     expect(getNoteId('T')).toBeUndefined()
   })
 
-  test('returns the string ID for natural notes', () => {
-    expect(getNoteId('C')).toEqual('0')
-    expect(getNoteId('E')).toEqual('4')
-    expect(getNoteId('B')).toEqual('11')
-  })
-
-  test('returns the string ID for sharp notes', () => {
-    expect(getNoteId('C#')).toEqual('1')
-    expect(getNoteId('A#')).toEqual('10')
+  test.each([
+    ['C', '0'],
+    ['E', '4'],
+    ['B', '11'],
+    ['C#', '1'],
+    ['A#', '10']
+  ])('returns the string ID for %s', (note, noteId) => {
+    expect(getNoteId(note)).toEqual(noteId)
   })
 })
