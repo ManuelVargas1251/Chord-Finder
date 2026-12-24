@@ -12,40 +12,30 @@ describe('updateChord Suite', () => {
       .toEqual('C')
   })
 
-  test('returns interval names without root prefixes for intervals (dyads; two-note chords)', () => {
-    expect(updateChord(['C', 'C#']))
-      .toEqual('Minor 2nd')
-
-    expect(updateChord(['C', 'D']))
-      .toEqual('Major 2nd')
-
-    expect(updateChord(['C', 'D#']))
-      .toEqual('Minor 3rd')
+  test.each([
+    [['C', 'C#'], 'Minor 2nd'],
+    [['C', 'D'], 'Major 2nd'],
+    [['C', 'D#'], 'Minor 3rd']
+  ])('returns the interval name for %j', (chord, expected) => {
+    expect(updateChord(chord)).toEqual(expected)
   })
 
-  test('returns chord names for supported chords', () => {
-    expect(updateChord(['C', 'E', 'G', 'B']))
-      .toEqual('C Major 7')
-
-    expect(updateChord(['C', 'D#', 'G', 'A#']))
-      .toEqual('C Minor 7')
+  test.each([
+    [['C', 'E', 'G', 'B'], 'C Major 7'],
+    [['C', 'D#', 'G', 'A#'], 'C Minor 7']
+  ])('returns the supported chord name for %j', (chord, expected) => {
+    expect(updateChord(chord)).toEqual(expected)
   })
 
-  test('returns names for chord inversions and omissions', () => {
-    expect(updateChord(['C', 'F', 'A']))
-      .toEqual('F 2nd Inversion')
-
-    expect(updateChord(['C', 'E', 'F', 'A']))
-      .toEqual('F 2nd Inversion')
-
-    expect(updateChord(['C', 'D#', 'F', 'A']))
-      .toEqual('F Dominant 7 2nd Inversion')
-
-    expect(updateChord(['C', 'G', 'B']))
-      .toEqual('C Omit 3')
+  test.each([
+    [['C', 'F', 'A'], 'F 2nd Inversion'],
+    [['C', 'E', 'F', 'A'], 'F 2nd Inversion'],
+    [['C', 'D#', 'F', 'A'], 'F Dominant 7 2nd Inversion'],
+    [['C', 'G', 'B'], 'C Omit 3']
+  ])('returns the inversion or omission name for %j', (chord, expected) => {
+    expect(updateChord(chord)).toEqual(expected)
   })
 
-  // Dominant seventh chord tests
   test.each([
     [['F', 'A', 'C', 'D#'], 'F Dominant 7'],
     [['A', 'C', 'D#', 'F'], 'F Dominant 7 1st Inversion'],
@@ -55,17 +45,12 @@ describe('updateChord Suite', () => {
     expect(updateChord(chord)).toEqual(expected)
   })
 
-  test('returns an empty string for unsupported chords', () => {
-    expect(updateChord(['C', 'A', 'D']))
-      .toEqual('')
-
-    expect(updateChord(['C', 'F', 'G', 'B']))
-      .toEqual('')
-
-    expect(updateChord(['C', 'F', 'G', 'B', 'D']))
-      .toEqual('')
-
-    expect(updateChord(['C', 'F', 'G', 'B', 'F', 'G', 'B']))
-      .toEqual('')
+  test.each([
+    [['C', 'A', 'D']],
+    [['C', 'F', 'G', 'B']],
+    [['C', 'F', 'G', 'B', 'D']],
+    [['C', 'F', 'G', 'B', 'F', 'G', 'B']]
+  ])('returns an empty string for unsupported chord %j', chord => {
+    expect(updateChord(chord)).toEqual('')
   })
 })
