@@ -10,6 +10,7 @@ coverage
 .vscode
 launch.json
 notes/
+docs/
 pull_requests/
 .github/*
 !.github/workflows/
